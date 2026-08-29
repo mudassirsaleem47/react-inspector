@@ -1,0 +1,209 @@
+#react-pro-highlight {
+    position: absolute;
+    border: 1.5px solid #3b82f6;
+    background: rgba(59, 130, 246, 0.08);
+    pointer-events: none;
+    z-index: 2147483646 !important; /* Force Max */
+    transition: all 0.1s ease;
+    border-radius: 2px;
+    display: none;
+}
+
+#react-pro-panel {
+    position: fixed;
+    width: 400px;
+    max-height: 85vh;
+    background: #09090b;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    color: #fafafa;
+    z-index: 2147483647 !important; /* Absolute Front */
+    display: none;
+    flex-direction: column;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+    pointer-events: all; /* Ensure clickable */
+}
+
+.panel-header {
+    padding: 12px 16px;
+    background: #18181b;
+    border-bottom: 1px solid #27272a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    cursor: grab;
+}
+
+.panel-header:active {
+    cursor: grabbing;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #71717a;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 28px;
+    height: 16px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #3f3f46;
+    transition: .3s;
+    border-radius: 20px;
+}
+.slider:before {
+    position: absolute; content: "";
+    height: 10px; width: 10px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+input:checked + .slider { background-color: #3b82f6; }
+input:checked + .slider:before { transform: translateX(12px); }
+
+#close-panel {
+    background: transparent;
+    border: none;
+    color: #71717a;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#panel-content {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.tree-view {
+    background: #0d0d0f;
+    border: 1px solid #1a1a1c;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+    max-height: 200px;
+    overflow: auto;
+    scrollbar-width: none;
+    user-select: none;
+    cursor: grab;
+}
+.tree-view::-webkit-scrollbar {
+    display: none;
+}
+
+.tree-node {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: nowrap;
+}
+
+.tree-branch {
+    color: #3f3f46;
+    margin-right: 8px;
+    font-family: monospace;
+}
+
+.tree-label {
+    color: #a1a1aa;
+}
+
+.comp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.comp-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #3b82f6;
+}
+
+#log-console-btn {
+    padding: 6px 10px;
+    background: #3b82f6;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.actions-row {
+    margin-bottom: 20px;
+}
+
+#prop-search {
+    width: 100%;
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #fafafa;
+    font-size: 12px;
+    outline: none;
+}
+
+.section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #52525b;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.prop-item {
+    display: flex;
+    padding: 8px 0;
+    border-bottom: 1px solid #18181b;
+}
+
+.prop-key {
+    color: #71717a;
+    min-width: 100px;
+    font-size: 12px;
+}
+
+.prop-val {
+    color: #e4e4e7;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.empty {
+    padding: 10px;
+    color: #52525b;
+    font-size: 12px;
+}
+
+.placeholder {
+    padding: 40px 0;
+    text-align: center;
+    color: #52525b;
+    font-style: italic;
+    font-size: 12px;
+}
